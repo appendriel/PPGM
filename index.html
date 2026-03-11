@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análise Instrumental Avançada em Solos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 400px;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+        .tab-active {
+            border-bottom: 2px solid #2563eb;
+            color: #2563eb;
+            font-weight: 600;
+        }
+        .tab-inactive {
+            border-bottom: 2px solid transparent;
+            color: #64748b;
+        }
+        .tab-inactive:hover {
+            color: #334155;
+            border-bottom: 2px solid #cbd5e1;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Chosen Palette: Slate and Blue (Neutral, Professional, Scientific) -->
+    <!-- Application Structure Plan: The application is structured as a technical dashboard. It begins with a high-level executive summary, followed by a grid layout detailing fundamental concepts (DRX, FRX, Spectroscopy) to establish baseline knowledge. An interactive tabbed section allows deep dives into specific application domains (Agronomy, Remineralizers, Environmental Engineering) without overwhelming the user with text. Finally, an interactive data visualization section provides a concrete example of how FRX and DRX data differ yet complement each other in analyzing a soil remineralizer. This non-linear exploration supports analytical reading and quick information retrieval. -->
+    <!-- Visualization & Content Choices: 
+         1. Concepts: Text cards (Inform) -> Grid layout -> Provides clear, separated definitions. 
+         2. Applications: Tabbed interface (Organize) -> Vanilla JS toggle -> Allows domain-specific exploration without cognitive overload. 
+         3. Data Compare: Bar Chart (Compare) -> Chart.js -> Demonstrates the difference between elemental (FRX) and mineralogical (DRX) outputs using a hypothetical Basalt sample. JS buttons allow toggling datasets. 
+         4. Graphics: CSS styling and HTML structure used exclusively. No SVG or Mermaid used, complying with strict constraints. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <h1 class="text-2xl font-bold text-slate-900">Relatório Interativo: Aplicações de DRX, FRX e Espectroscopia</h1>
+            <p class="text-sm text-slate-500 mt-1">Instrumentação analítica aplicada a solos, remineralizadores e engenharia ambiental.</p>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        
+        <!-- Section: Introdução -->
+        <section class="mb-12 bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+            <h2 class="text-xl font-semibold mb-4 text-slate-800">1. Escopo e Contextualização</h2>
+            <p class="text-slate-600 leading-relaxed text-justify">
+                Esta seção estabelece o propósito da análise instrumental no contexto das geociências e ciências agrárias. A compreensão detalhada da matriz do solo e dos insumos aplicados (como os remineralizadores) exige métodos precisos e reprodutíveis. As técnicas abordadas neste painel constituem o estado da arte para a caracterização físico-química e mineralógica, permitindo transitar da composição elementar bruta para o entendimento das fases cristalinas e dinâmicas moleculares, suportando decisões técnicas e pesquisa científica séria.
+            </p>
+        </section>
+
+        <!-- Section: Fundamentos Técnicos -->
+        <section class="mb-12">
+            <h2 class="text-xl font-semibold mb-4 text-slate-800">2. Fundamentos das Técnicas Analíticas</h2>
+            <p class="mb-6 text-slate-600">Visão geral dos princípios físicos e capacidades de cada técnica abordada. Estas informações fornecem a base teórica necessária para interpretar os dados gerados em laboratório.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- DRX Card -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                    <h3 class="text-lg font-bold text-blue-700 mb-2">DRX (Difratometria de Raios X)</h3>
+                    <div class="text-sm text-slate-500 mb-3 font-mono bg-slate-100 p-2 rounded">Princípio: Lei de Bragg</div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        Técnica não destrutiva utilizada para identificar e quantificar as <strong>fases cristalinas</strong> (minerais) presentes em uma amostra. Baseia-se na difração de raios X pelos planos atômicos dos cristais.
+                    </p>
+                    <ul class="text-sm text-slate-600 list-disc pl-5 space-y-1">
+                        <li>Identificação de argilominerais.</li>
+                        <li>Diferenciação de polimorfos (ex: rutilo/anatásio).</li>
+                        <li>Determina <em>como</em> os elementos estão estruturados.</li>
+                    </ul>
+                </div>
+
+                <!-- FRX Card -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                    <h3 class="text-lg font-bold text-blue-700 mb-2">FRX (Fluorescência de Raios X)</h3>
+                    <div class="text-sm text-slate-500 mb-3 font-mono bg-slate-100 p-2 rounded">Princípio: Emissão Secundária</div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        Mede a emissão de raios X secundários (fluorescentes) de uma amostra excitada por uma fonte primária. Fornece a <strong>composição elementar total</strong>, quantificando desde elementos maiores até traços.
+                    </p>
+                    <ul class="text-sm text-slate-600 list-disc pl-5 space-y-1">
+                        <li>Quantificação de óxidos (K2O, CaO, SiO2).</li>
+                        <li>Detecção de metais pesados.</li>
+                        <li>Informa <em>quais</em> elementos existem na amostra.</li>
+                    </ul>
+                </div>
+
+                <!-- Espectroscopia Card -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+                    <h3 class="text-lg font-bold text-blue-700 mb-2">Análise Espectral (Vis-NIR/MIR)</h3>
+                    <div class="text-sm text-slate-500 mb-3 font-mono bg-slate-100 p-2 rounded">Princípio: Absorção/Refletância</div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        Estuda a interação da radiação eletromagnética com a matéria nas regiões do visível, infravermelho próximo (NIR) e médio (MIR). Excelente para avaliar ligações químicas e compostos orgânicos.
+                    </p>
+                    <ul class="text-sm text-slate-600 list-disc pl-5 space-y-1">
+                        <li>Estimativa de Carbono Orgânico Total.</li>
+                        <li>Modelagem de atributos físicos do solo.</li>
+                        <li>Método rápido, sem reagentes nocivos.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Aplicações (Tabs) -->
+        <section class="mb-12 bg-white rounded-lg shadow-sm border border-slate-200 overflow-hidden">
+            <div class="p-6 border-b border-slate-200 bg-slate-50">
+                <h2 class="text-xl font-semibold text-slate-800 mb-2">3. Domínios de Aplicação</h2>
+                <p class="text-slate-600 text-sm">Esta seção categoriza as aplicações práticas das técnicas analíticas. Selecione uma aba abaixo para explorar a relevância destas análises em diferentes campos de estudo.</p>
+            </div>
+            
+            <div class="flex border-b border-slate-200 bg-white">
+                <button class="tab-btn tab-active px-6 py-3 text-sm focus:outline-none" data-target="tab-agro">Agronomia & Solos</button>
+                <button class="tab-btn tab-inactive px-6 py-3 text-sm focus:outline-none" data-target="tab-remin">Remineralizadores (Pó de Rocha)</button>
+                <button class="tab-btn tab-inactive px-6 py-3 text-sm focus:outline-none" data-target="tab-amb">Engenharia Ambiental</button>
+            </div>
+
+            <div class="p-6 min-h-[250px]">
+                <!-- Tab: Agronomia -->
+                <div id="tab-agro" class="tab-content">
+                    <h3 class="text-lg font-semibold mb-3 text-slate-800">Impacto na Ciência do Solo e Agricultura de Precisão</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <p class="text-slate-600 text-sm mb-3">A combinação destas técnicas revolucionou o mapeamento e o manejo da fertilidade do solo.</p>
+                            <ul class="list-disc pl-5 text-sm text-slate-600 space-y-2">
+                                <li><strong>Pedogênese (DRX):</strong> O estudo dos argilominerais permite entender o grau de intemperismo do solo. Solos ricos em caulinita e óxidos diferem drasticamente em CTC (Capacidade de Troca Catiônica) em relação a solos com esmectitas.</li>
+                                <li><strong>Mapeamento Digital (Espectroscopia):</strong> Sensores Vis-NIR permitem varreduras em larga escala para gerar mapas de variabilidade espacial de carbono e umidade, fundamentais para a agricultura de precisão.</li>
+                                <li><strong>Reserva de Nutrientes (FRX):</strong> Diferencia o teor total do teor "trocável" (disponível extraído quimicamente), indicando o potencial de longo prazo do solo.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-50 p-4 border border-slate-200 rounded text-sm text-slate-700 italic">
+                            "A análise espectral tem substituído métodos úmidos tradicionais na determinação de rotina de atributos do solo devido à sua alta taxa de transferência e ausência de resíduos químicos tóxicos."
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Remineralizadores -->
+                <div id="tab-remin" class="tab-content hidden">
+                    <h3 class="text-lg font-semibold mb-3 text-slate-800">Caracterização e Regulamentação (IN MAPA 05/2016)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <p class="text-slate-600 text-sm mb-3">A legislação brasileira exige caracterização rigorosa para registrar rochas moídas como insumos agrícolas.</p>
+                            <ul class="list-disc pl-5 text-sm text-slate-600 space-y-2">
+                                <li><strong>Exigência Regulatória:</strong> Tanto a DRX quanto a FRX são mandatárias para emissão de laudos de novos remineralizadores.</li>
+                                <li><strong>Avaliando a Reatividade (DRX):</strong> Saber o teor de Potássio total não basta. O DRX revela se o Potássio está em um feldspato (ortoclásio, liberação lenta) ou em micas (biotita/flogopita, liberação mais rápida e intemperizável).</li>
+                                <li><strong>Garantias Mínimas (FRX):</strong> O insumo deve apresentar soma de bases (CaO + MgO + K2O) ≥ 9% e teor de SiO2 livre compatível com as normas, dados providos com alta precisão pela FRX.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-50 p-4 border border-slate-200 rounded">
+                            <h4 class="font-bold text-slate-800 text-sm mb-2">O Paradigma Mineralógico</h4>
+                            <p class="text-sm text-slate-600">Um basalto e um granito podem apresentar concentrações elementares semelhantes de determinados cátions na FRX, mas a DRX mostrará cadeias de silicatos completamente distintas, resultando em eficiências agronômicas díspares.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Ambiental -->
+                <div id="tab-amb" class="tab-content hidden">
+                    <h3 class="text-lg font-semibold mb-3 text-slate-800">Monitoramento e Avaliação de Passivos</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <p class="text-slate-600 text-sm mb-3">Na engenharia ambiental, a identificação rápida e precisa de contaminantes é crítica.</p>
+                            <ul class="list-disc pl-5 text-sm text-slate-600 space-y-2">
+                                <li><strong>Metais Potencialmente Tóxicos (FRX):</strong> Espectrômetros portáteis de FRX (pXRF) são amplamente utilizados em campo para triagem imediata de áreas contaminadas por chumbo (Pb), arsênio (As), cádmio (Cd) e cromo (Cr), guiando amostragens mais detalhadas.</li>
+                                <li><strong>Estabilidade de Resíduos (DRX):</strong> Avalia se metais pesados foram imobilizados em matrizes minerais estáveis (ex: neoformação de minerais em processos de remediação).</li>
+                                <li><strong>Contaminação por Hidrocarbonetos (Espectroscopia):</strong> O infravermelho médio (MIR) é sensível às ligações C-H, auxiliando na detecção rápida de contaminação do solo por derivados de petróleo.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Visualização de Dados -->
+        <section class="mb-12 bg-white p-6 rounded-lg shadow-sm border border-slate-200">
+            <h2 class="text-xl font-semibold mb-2 text-slate-800">4. Análise Comparativa: O Paradoxo Elementar vs. Mineralógico</h2>
+            <p class="text-slate-600 text-sm mb-6 leading-relaxed">
+                Esta seção demonstra a complementaridade dos dados. O gráfico interativo abaixo ilustra um perfil analítico hipotético de uma rocha basáltica (remineralizador típico). A <strong>FRX</strong> reporta óxidos totais (o que compõe a rocha), enquanto a <strong>DRX</strong> reporta as fases cristalinas (como esses óxidos estão estruturados em minerais). Utilize os botões para alternar as visões.
+            </p>
+
+            <div class="flex justify-center space-x-4 mb-6">
+                <button id="btn-frx" class="px-4 py-2 bg-blue-600 text-white rounded shadow text-sm font-semibold hover:bg-blue-700 transition focus:outline-none">
+                    Ver Dados FRX (Elementar)
+                </button>
+                <button id="btn-drx" class="px-4 py-2 bg-slate-200 text-slate-800 rounded shadow text-sm font-semibold hover:bg-slate-300 transition focus:outline-none">
+                    Ver Dados DRX (Mineralógico)
+                </button>
+            </div>
+
+            <!-- Chart Container strict boundaries -->
+            <div class="chart-container">
+                <canvas id="analyticalChart"></canvas>
+            </div>
+            
+            <div id="chart-context-text" class="mt-6 text-sm text-slate-600 bg-slate-50 p-4 border-l-4 border-blue-600 rounded">
+                <strong>Análise FRX (Fluorescência de Raios X):</strong> Exibe a concentração total expressa em óxidos. Notável presença de SiO2 (Sílica) e Fe2O3 (Ferro), típicos de matrizes basálticas, além de teores relevantes de CaO e MgO.
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-6 text-center text-sm mt-auto">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>Relatório de Síntese Científica - Elaborado para fins de pesquisa e suporte à decisão.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Logic for Tabs ---
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active states
+                    tabBtns.forEach(b => {
+                        b.classList.remove('tab-active');
+                        b.classList.add('tab-inactive');
+                    });
+                    tabContents.forEach(c => c.classList.add('hidden'));
+
+                    // Add active state to clicked
+                    btn.classList.remove('tab-inactive');
+                    btn.classList.add('tab-active');
+                    const targetId = btn.getAttribute('data-target');
+                    document.getElementById(targetId).classList.remove('hidden');
+                });
+            });
+
+            // --- Logic for Chart.js ---
+            const ctx = document.getElementById('analyticalChart').getContext('2d');
+            
+            // Datasets definition
+            const dataFRX = {
+                labels: ['SiO2 (Sílica)', 'Fe2O3 (Ferro)', 'Al2O3 (Alumina)', 'CaO (Cálcio)', 'MgO (Magnésio)', 'K2O (Potássio)', 'TiO2 (Titânio)'],
+                values: [49.5, 14.2, 13.8, 9.5, 6.2, 1.8, 2.1],
+                color: 'rgba(37, 99, 235, 0.8)', // blue-600
+                title: 'Composição Elementar (FRX) - % Peso (Óxidos)',
+                text: 'A análise FRX revela o potencial nutricional total. No entanto, não esclarece a taxa de solubilização no solo, pois o cálcio (CaO) pode estar preso em minerais altamente refratários ou em minerais de intemperismo moderado.'
+            };
+
+            const dataDRX = {
+                labels: ['Plagioclásio (Feldspato)', 'Piroxênio (Augita)', 'Magnetita/Ilmenita', 'Olivina', 'Esmectita (Argila secundária)', 'Quartzo'],
+                values: [45.0, 30.0, 10.0, 5.0, 8.0, 2.0],
+                color: 'rgba(71, 85, 105, 0.8)', // slate-600
+                title: 'Composição Mineralógica (DRX) - % Estimada',
+                text: 'A análise DRX soluciona a incerteza da FRX: revela que grande parte do Cálcio e Magnésio está alocada em Piroxênios e Plagioclásios calcicos, minerais de intemperismo favorável, indicando bom potencial agronômico de liberação a médio prazo.'
+            };
+
+            // Initial Chart Configuration
+            let currentChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: dataFRX.labels,
+                    datasets: [{
+                        label: 'Concentração (%)',
+                        data: dataFRX.values,
+                        backgroundColor: dataFRX.color,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        title: {
+                            display: true,
+                            text: dataFRX.title,
+                            font: { size: 16, family: 'Segoe UI' }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.parsed.y + '%';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'Porcentagem (%)' }
+                        },
+                        x: {
+                            ticks: {
+                                // Wrap labels if they are too long (16 chars approx constraint)
+                                callback: function(value, index, values) {
+                                    const label = this.getLabelForValue(value);
+                                    if (label.length > 16) {
+                                        return label.substr(0, 16) + '...';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Buttons interaction
+            const btnFrx = document.getElementById('btn-frx');
+            const btnDrx = document.getElementById('btn-drx');
+            const contextText = document.getElementById('chart-context-text');
+
+            btnFrx.addEventListener('click', () => {
+                updateChart(dataFRX);
+                btnFrx.classList.replace('bg-slate-200', 'bg-blue-600');
+                btnFrx.classList.replace('text-slate-800', 'text-white');
+                btnDrx.classList.replace('bg-blue-600', 'bg-slate-200');
+                btnDrx.classList.replace('text-white', 'text-slate-800');
+            });
+
+            btnDrx.addEventListener('click', () => {
+                updateChart(dataDRX);
+                btnDrx.classList.replace('bg-slate-200', 'bg-blue-600');
+                btnDrx.classList.replace('text-slate-800', 'text-white');
+                btnFrx.classList.replace('bg-blue-600', 'bg-slate-200');
+                btnFrx.classList.replace('text-white', 'text-slate-800');
+            });
+
+            function updateChart(datasetInfo) {
+                currentChart.data.labels = datasetInfo.labels;
+                currentChart.data.datasets[0].data = datasetInfo.values;
+                currentChart.data.datasets[0].backgroundColor = datasetInfo.color;
+                currentChart.options.plugins.title.text = datasetInfo.title;
+                currentChart.update();
+                
+                // Update contextual text
+                contextText.innerHTML = `<strong>Contexto da visualização atual:</strong> ${datasetInfo.text}`;
+            }
+        });
+    </script>
+</body>
+</html>
+</body>
+</html>
